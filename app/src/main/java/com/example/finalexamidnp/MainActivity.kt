@@ -1,4 +1,4 @@
-package com.example.jetpackcomposetemplate
+package com.example.finalexamidnp
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -15,23 +15,23 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         // Reemplazamos setContentView(...) por setContent de Compose
         setContent {
-            FinalProjectIDNPApp()
+            FinalExamIDNPApp()
         }
     }
 }
 
 @Composable
-fun FinalProjectIDNPApp() {
+fun FinalExamIDNPApp() {
     // Surface aplica el fondo y estilo del tema
     Surface(
         modifier = Modifier.fillMaxSize(),
         color = MaterialTheme.colorScheme.background
     ) {
-        HelloFinalProject()
+        HelloFinalExam()
     }
 }
 
 @Composable
-fun HelloFinalProject() {
+fun HelloFinalExam() {
     Text(text = "Hola desde Compose 🚀")
 }

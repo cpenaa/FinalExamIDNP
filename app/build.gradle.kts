@@ -5,11 +5,11 @@ plugins {
 }
 
 android {
-    namespace = "com.example.jetpackcomposetemplate"
+    namespace = "com.example.finalexamidnp"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.example.jetpackcomposetemplate"
+        applicationId = "com.example.finalexamidnp"
         minSdk = 26
         targetSdk = 34
         versionCode = 1
