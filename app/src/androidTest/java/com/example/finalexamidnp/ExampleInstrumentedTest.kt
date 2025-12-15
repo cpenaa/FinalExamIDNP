@@ -1,4 +1,4 @@
-package com.example.jetpackcomposetemplate
+package com.example.finalexamidnp
 
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.ext.junit.runners.AndroidJUnit4

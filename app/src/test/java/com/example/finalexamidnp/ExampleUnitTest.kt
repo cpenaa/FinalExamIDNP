@@ -1,4 +1,4 @@
-package com.example.jetpackcomposetemplate
+package com.example.finalexamidnp
 
 import org.junit.Test
 

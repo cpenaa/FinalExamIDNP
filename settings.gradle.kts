@@ -19,6 +19,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "JetPackComposeTemplate"
+rootProject.name = "FinalExamIDNP"
 include(":app")
  

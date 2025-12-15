@@ -1,15 +1,16 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
-//    alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.hilt)
+    kotlin("kapt")
 }
 
 android {
-    namespace = "com.example.jetpackcomposetemplate"
+    namespace = "com.example.finalexamidnp"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.example.jetpackcomposetemplate"
+        applicationId = "com.example.finalexamidnp"
         minSdk = 26
         targetSdk = 34
         versionCode = 1
@@ -56,11 +57,28 @@ dependencies {
     // Compose BOM (para unificar versiones)
     implementation(platform(libs.androidx.compose.bom))
 
+    // DataStore
+    implementation(libs.androidx.datastore.preferences)
+
     // UI
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.compose.material3)
+    implementation(libs.androidx.navigation.runtime.ktx)
+    implementation(libs.androidx.navigation.compose)
+    implementation(libs.androidx.compose.runtime)
+    implementation(libs.androidx.compose.navigation)
+    implementation(libs.androidx.ui.graphics)
+
+    // Room
+    implementation("androidx.room:room-runtime:2.6.1")
+    implementation("androidx.room:room-ktx:2.6.1")
+    implementation(libs.androidx.compose.foundation)
+//    ksp("androidx.room:room-compiler:2.6.1")
+
+    // Coil
+    implementation("io.coil-kt:coil-compose:2.5.0")
 
     // Tests
     testImplementation(libs.junit)
@@ -72,4 +90,11 @@ dependencies {
     // Debug
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
+
+    // Hilt
+    implementation(libs.hilt.android)
+    kapt(libs.hilt.compiler)
+
+    // Hilt + ViewModel (recomendado para MVVM)
+    implementation("androidx.hilt:hilt-navigation-compose:1.2.0")
 }
