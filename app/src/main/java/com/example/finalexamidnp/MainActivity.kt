@@ -10,28 +10,46 @@ import androidx.compose.material3.Text
 import androidx.compose.ui.Modifier
 import androidx.compose.runtime.Composable
 
+// MainActivity.kt
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
+import com.example.finalexamidnp.data.db.StudentApplication
+import com.example.finalexamidnp.data.repository.ActivityRepository
+import com.example.finalexamidnp.ui.StudentApp
+import com.example.finalexamidnp.ui.viewmodel.ActivityViewModel
+
 class MainActivity : ComponentActivity() {
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        // Reemplazamos setContentView(...) por setContent de Compose
+
+        // 1. Obtener la instancia de la DB desde la Application class
+        val app = application as StudentApplication
+        val db = app.database
+
+        // 2. Crear el repositorio
+        val repository = ActivityRepository(db.activityDao(), applicationContext)
+
+        // 3. Crear el ViewModel usando una Factory manual
+        // (Esto evita usar Dagger/Hilt para mantener el ejemplo simple pero correcto)
+        val viewModelFactory = object : ViewModelProvider.Factory {
+            @Suppress("UNCHECKED_CAST")
+            override fun <T : ViewModel> create(modelClass: Class<T>): T {
+                if (modelClass.isAssignableFrom(ActivityViewModel::class.java)) {
+                    return ActivityViewModel(repository) as T
+                }
+                throw IllegalArgumentException("Unknown ViewModel class")
+            }
+        }
+
+        val viewModel = ViewModelProvider(this, viewModelFactory)[ActivityViewModel::class.java]
+
+        // 4. Establecer el contenido Compose
         setContent {
-            FinalExamIDNPApp()
+            MaterialTheme {
+                // Llamamos a tu pantalla principal definida en HomeScreen.kt
+                StudentApp(viewModel = viewModel)
+            }
         }
     }
-}
-
-@Composable
-fun FinalExamIDNPApp() {
-    // Surface aplica el fondo y estilo del tema
-    Surface(
-        modifier = Modifier.fillMaxSize(),
-        color = MaterialTheme.colorScheme.background
-    ) {
-        HelloFinalExam()
-    }
-}
-
-@Composable
-fun HelloFinalExam() {
-    Text(text = "Hola desde Compose 🚀")
 }

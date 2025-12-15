@@ -1,6 +1,7 @@
 [versions]
+datastore-preferences = "1.1.7"
 kotlin = "1.9.24"
-android-gradle-plugin = "8.11.2"
+android-gradle-plugin = "8.13.2"
 
 core-ktx = "1.12.0"
 lifecycle-runtime = "2.6.2"
@@ -12,6 +13,12 @@ compose-compiler = "1.5.14"         # kotlinCompilerExtensionVersion (ajusta si 
 junit = "4.13.2"
 androidx-junit = "1.1.5"
 espresso-core = "3.5.1"
+navigation-runtime-ktx = "2.9.5"
+navigation-compose = "2.9.5"
+runtime = "1.9.3"
+compose-navigation = "1.5.3"
+ui-graphics = "1.9.4"
+foundation = "1.10.0"
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "android-gradle-plugin" }
@@ -21,6 +28,7 @@ kotlin-android     = { id = "org.jetbrains.kotlin.android", version.ref = "kotli
 [libraries]
 # Core AndroidX (las claves usan guiones y por eso se acceden como libs.androidx.core.ktx)
 androidx-core-ktx                 = { module = "androidx.core:core-ktx", version.ref = "core-ktx" }
+androidx-datastore-preferences = { module = "androidx.datastore:datastore-preferences", version = "1.1.7" }
 androidx-lifecycle-runtime-ktx   = { module = "androidx.lifecycle:lifecycle-runtime-ktx", version.ref = "lifecycle-runtime" }
 androidx-activity-compose        = { module = "androidx.activity:activity-compose", version.ref = "activity-compose" }
 
@@ -40,3 +48,9 @@ androidx-compose-ui-test-manifest = { module = "androidx.compose.ui:ui-test-mani
 junit                           = { module = "junit:junit", version.ref = "junit" }
 androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "androidx-junit" }
 androidx-espresso-core = { group = "androidx.test.espresso", name = "espresso-core", version.ref = "espresso-core" }
+androidx-navigation-runtime-ktx = { group = "androidx.navigation", name = "navigation-runtime-ktx", version.ref = "navigation-runtime-ktx" }
+androidx-navigation-compose = { group = "androidx.navigation", name = "navigation-compose", version.ref = "navigation-compose" }
+androidx-compose-runtime = { group = "androidx.compose.runtime", name = "runtime", version.ref = "runtime" }
+androidx-compose-navigation = { group = "androidx.wear.compose", name = "compose-navigation", version.ref = "compose-navigation" }
+androidx-ui-graphics = { group = "androidx.compose.ui", name = "ui-graphics", version.ref = "ui-graphics" }
+androidx-compose-foundation = { group = "androidx.compose.foundation", name = "foundation", version.ref = "foundation" }
