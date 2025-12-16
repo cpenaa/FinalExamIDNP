@@ -3,6 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     package="com.example.finalexamidnp">
 
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
@@ -31,6 +32,10 @@
         <service
             android:name=".utils.ReminderForegroundService"
             android:foregroundServiceType="dataSync"
+            android:exported="false" />
+        <receiver
+            android:name=".utils.AlarmReceiver"
+            android:enabled="true"
             android:exported="false" />
     </application>
 

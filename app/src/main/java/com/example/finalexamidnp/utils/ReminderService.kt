@@ -1,6 +1,5 @@
 package com.example.finalexamidnp.utils
 
-// --- ReminderService.kt ---
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.Service
@@ -29,11 +28,8 @@ class ReminderForegroundService : Service() {
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .build()
 
-        // Iniciar en primer plano (requiere permiso en AndroidManifest)
         startForeground(1, notification)
 
-        // Detener el servicio después de mostrarla (lógica simple para el ejemplo)
-        // En un caso real, esto podría mantenerse vivo si está reproduciendo sonido o tracking.
         return START_NOT_STICKY
     }
 

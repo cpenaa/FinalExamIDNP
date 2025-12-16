@@ -12,7 +12,7 @@ interface ActivityDao {
     fun getAllActivities(): Flow<List<StudentActivity>>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun insertActivity(activity: StudentActivity)
+    suspend fun insertActivity(activity: StudentActivity): Long
 
     @Delete
     suspend fun deleteActivity(activity: StudentActivity)

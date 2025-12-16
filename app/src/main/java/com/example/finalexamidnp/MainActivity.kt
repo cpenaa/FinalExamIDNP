@@ -17,6 +17,7 @@ import com.example.finalexamidnp.data.db.StudentApplication
 import com.example.finalexamidnp.data.repository.ActivityRepository
 import com.example.finalexamidnp.ui.StudentApp
 import com.example.finalexamidnp.ui.viewmodel.ActivityViewModel
+import com.example.finalexamidnp.utils.AlarmScheduler
 
 class MainActivity : ComponentActivity() {
 
@@ -31,12 +32,16 @@ class MainActivity : ComponentActivity() {
         val repository = ActivityRepository(db.activityDao(), applicationContext)
 
         // 3. Crear el ViewModel usando una Factory manual
+
+        // Instanciar Scheduler
+        val scheduler = AlarmScheduler(applicationContext)
         // (Esto evita usar Dagger/Hilt para mantener el ejemplo simple pero correcto)
         val viewModelFactory = object : ViewModelProvider.Factory {
             @Suppress("UNCHECKED_CAST")
             override fun <T : ViewModel> create(modelClass: Class<T>): T {
+                // Pasamos repositorio Y scheduler
                 if (modelClass.isAssignableFrom(ActivityViewModel::class.java)) {
-                    return ActivityViewModel(repository) as T
+                    return ActivityViewModel(repository, scheduler) as T
                 }
                 throw IllegalArgumentException("Unknown ViewModel class")
             }

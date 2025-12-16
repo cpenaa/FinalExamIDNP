@@ -8,7 +8,7 @@ data class StudentActivity(
     @PrimaryKey(autoGenerate = true) val id: Int = 0,
     val title: String,
     val description: String,
-    val dueDate: Long, // Timestamp en milisegundos
+    val dueDate: Long,
     val reminderDaysBefore: Int,
     val isCompleted: Boolean = false
 )
